@@ -32,45 +32,73 @@
   </header>
 
   <main>
-    <div class="wrap page">
-      <div class="page-hero">
+    <div class="wrap">
+      <section class="hero skill-hero contact-hero">
         <div>
-        <span class="eyebrow">Get in touch</span>
-        <h1>Contact and booking</h1>
-        <p class="lead">Get in touch to book a first lesson or a free speaking placement call, or just to ask a question.</p>
+          <span class="eyebrow">Get in touch</span>
+          <h1>Contact and booking</h1>
+          <p class="lead">Book a first lesson or a free speaking placement call, or just ask a question. Fill in the form and I'll reply by email, usually within 24 hours.</p>
+          <a class="btn" href="#message">Send a message</a>
+          <a class="btn secondary" href="placement-test.html">Free placement test</a>
         </div>
-        <figure>
+        <div class="hero-photo">
           <img src="assets/photo-contact.jpg" alt="Greenwich Park with Canary Wharf in the distance, South East London" width="1100" height="728">
-          <figcaption>Photo: <a href="https://unsplash.com/photos/a-view-of-a-city-from-a-distance-9GhOPB2Teus">zeynep elif ozdemir</a> on Unsplash</figcaption>
-        </figure>
-      </div>
-
-      <div class="table-scroll">
-      <table>
-        <tr><th>Email</th><td><a href="mailto:steph.grandvaux@gmail.com">steph.grandvaux@gmail.com</a></td></tr>
-                <tr><th>Lessons</th><td>Online by video call anywhere in the UK, or in person in South East London (SE14)</td></tr>
-        <tr><th>Availability</th><td>Please get in touch to check current availability.</td></tr>
-      </table>
-      </div>
-
-      <h2 id="prices">Prices</h2>
-      <div class="table-scroll">
-      <table>
-        <tr><th>Lesson</th><th>Price per hour</th></tr>
-        <tr><td>Online (video call)</td><td>£40</td></tr>
-        <tr><td>In person, up to about 30 minutes' travel from SE14</td><td>£45</td></tr>
-        <tr><td>In person, 30 to 45 minutes' travel</td><td>£50</td></tr>
-      </table>
-      </div>
-      <p>The placement tests and the 15-minute speaking placement call are free.</p>
-
-      <h2>What to include</h2>
-      <ul>
-        <li>Your child's year group and exam board, if you know it</li>
-        <li>Foundation or Higher tier, if decided</li>
-        <li>What they find hardest, or their latest mock grade</li>
-      </ul>
+          <p class="photo-credit">Photo: <a href="https://unsplash.com/photos/a-view-of-a-city-from-a-distance-9GhOPB2Teus">zeynep elif ozdemir</a> on Unsplash</p>
+        </div>
+      </section>
     </div>
+
+    <section class="section alt" id="message">
+      <div class="wrap contact-layout">
+        <form class="contact-form" id="contact-form" novalidate>
+          <h2 class="flush">Send a message</h2>
+          <p class="form-note">Fields marked * are required.</p>
+          <div class="field-grid">
+            <label class="field"><span>Your name *</span><input type="text" name="name" required autocomplete="name"></label>
+            <label class="field"><span>Email *</span><input type="email" name="email" required autocomplete="email"></label>
+            <label class="field"><span>Phone (optional)</span><input type="tel" name="phone" autocomplete="tel"></label>
+            <label class="field"><span>I am…</span>
+              <select name="who"><option>A parent or carer</option><option>A student</option><option>An adult learner</option></select></label>
+            <label class="field"><span>Year group</span>
+              <select name="year"><option value="">Choose…</option><option>Year 7</option><option>Year 8</option><option>Year 9</option><option>Year 10</option><option>Year 11</option><option>Adult / resit</option><option>Other</option></select></label>
+            <label class="field"><span>Exam board</span>
+              <select name="board"><option>Not sure</option><option>AQA</option><option>Pearson Edexcel</option><option>Not doing GCSE yet (KS3)</option></select></label>
+            <label class="field"><span>Tier</span>
+              <select name="tier"><option>Not sure</option><option>Foundation</option><option>Higher</option></select></label>
+            <label class="field"><span>Lessons</span>
+              <select name="lessons"><option>Online</option><option>In person (South East London)</option><option>Not sure yet</option></select></label>
+          </div>
+          <fieldset class="choice">
+            <legend>I'd like to…</legend>
+            <label class="option"><input type="radio" name="request" value="Book a free 15-minute speaking placement call" checked> <span>Book a free 15-minute speaking placement call</span></label>
+            <label class="option"><input type="radio" name="request" value="Start regular lessons"> <span>Start regular lessons</span></label>
+            <label class="option"><input type="radio" name="request" value="Ask a question"> <span>Ask a question</span></label>
+          </fieldset>
+          <label class="field"><span>Message *</span><textarea name="message" rows="6" required class="answer long" placeholder="What does your child find hardest? Any recent mock grade? When are you usually free?"></textarea></label>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn">Send message</button>
+          <div class="test-status" id="contact-status" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside class="contact-side">
+          <div class="side-card">
+            <h3>Details</h3>
+            <p><strong>Email</strong><br><a href="mailto:steph.grandvaux@gmail.com">steph.grandvaux@gmail.com</a></p>
+            <p><strong>Lessons</strong><br>Online by video call anywhere in the UK, or in person in South East London (SE14)</p>
+            <p><strong>Availability</strong><br>Please get in touch to check current availability.</p>
+          </div>
+          <div class="side-card" id="prices">
+            <h3>Prices</h3>
+            <table class="price-table">
+              <tr><td>Online (video call)</td><td>£40</td></tr>
+              <tr><td>In person, up to about 30 minutes' travel from SE14</td><td>£45</td></tr>
+              <tr><td>In person, 30 to 45 minutes' travel</td><td>£50</td></tr>
+            </table>
+            <p class="small">Per 60-minute lesson. The placement tests and the speaking placement call are free.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -81,5 +109,6 @@
     </div>
   </footer>
   <script src="assets/nav.js"></script>
+  <script src="assets/contact.js"></script>
 </body>
 </html>

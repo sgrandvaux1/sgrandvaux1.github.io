@@ -370,3 +370,25 @@ main:has(> .cta-band:last-child) { padding-bottom: 0; }
 .skill-hero .badge span { font-size: 0.6rem; letter-spacing: 0.12em; }
 .test-status p { margin: 6px 0; font-weight: 500; }
 .test-status .btn { margin: 8px 12px 0 0; }
+
+/* Contact page */
+.photo-credit { font-size: 0.75rem; margin: 8px 0 0; }
+.photo-credit a { color: inherit; }
+.contact-layout { display: grid; grid-template-columns: 7fr 4fr; gap: 40px; align-items: start; }
+@media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; } }
+.contact-form { background: var(--white); border: 1px solid var(--line); padding: 36px; }
+.contact-form .field { display: block; margin-bottom: 4px; }
+.contact-form .field-grid { margin-bottom: 20px; }
+.contact-form textarea { margin-bottom: 20px; }
+.form-note { font-size: 0.85rem; margin: 4px 0 20px; }
+.choice { border: 0; padding: 0; margin: 0 0 20px; }
+.choice legend { font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+.hp { position: absolute; left: -9999px; }
+.side-card { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--crimson); padding: 26px 28px; margin-bottom: 24px; }
+.side-card h3 { margin-top: 0; }
+.side-card p { font-size: 0.95rem; }
+.side-card strong { color: var(--navy); }
+.price-table { margin: 0 0 12px; font-size: 0.92rem; }
+.price-table td:last-child { font-weight: 700; color: var(--navy); white-space: nowrap; text-align: right; }
+.small { font-size: 0.85rem; }
+main:has(> .section:last-child) { padding-bottom: 0; }
