@@ -15,7 +15,11 @@
 (function () {
   'use strict';
 
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/steph.grandvaux@gmail.com';
+  /* Where answers are sent. If WEB3FORMS_KEY is set, Web3Forms is used; otherwise FormSubmit. */
+  var WEB3FORMS_KEY = '';
+  var FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/961e88ce00033c31f1317c2d0fa16cf3';
+  var TUTOR_EMAIL = 'steph.grandvaux@gmail.com';
+  var SEND_TIMEOUT_MS = 30000;
   var ACCENTS = ['é', 'è', 'ê', 'à', 'â', 'ç', 'ù', 'û', 'î', 'ï', 'ô', 'ë', 'œ'];
 
   var test = window.TEST;
@@ -241,6 +245,25 @@
     return r;
   }
 
+  /* If sending fails, the answers stay on the page and the pupil can email them instead */
+  function showFallback(payload) {
+    var text = Object.keys(payload).filter(function (k) {
+      return k.charAt(0) !== '_' && k !== 'access_key' && k !== 'subject' && k !== 'from_name';
+    }).map(function (k) { return k + ': ' + payload[k]; }).join('\n\n');
+    var subject = 'Placement test: ' + test.title + ' – ' + payload.Pupil;
+    status.className = 'test-status error';
+    status.innerHTML = '';
+    status.appendChild(el('p', { text: 'Sorry, your answers could not be sent automatically. Nothing is lost: your answers are still on this page.' }));
+    status.appendChild(el('p', { text: 'Please press "Try sending again" in a minute, or send them by email instead:' }));
+    var mail = el('a', { class: 'btn secondary', href: 'mailto:' + TUTOR_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text.slice(0, 1800) + (text.length > 1800 ? '\n\n(Answers continue: please paste the copied text here.)' : '')), text: 'Email my answers' });
+    var copy = el('button', { type: 'button', class: 'btn secondary', text: 'Copy my answers' });
+    copy.addEventListener('click', function () {
+      var done = function () { copy.textContent = 'Copied: paste into an email to ' + TUTOR_EMAIL; };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+    });
+    status.appendChild(el('p', {}, [mail, copy]));
+  }
+
   function stripTags(s) { var d = document.createElement('div'); d.innerHTML = s; return d.textContent; }
 
   function tierSuggestion(f, fMax, h, hMax) {
@@ -305,13 +328,25 @@
 
     submit.disabled = true;
     status.className = 'test-status';
-    status.textContent = 'Sending…';
-    fetch(FORM_ENDPOINT, {
+    status.textContent = 'Sending… this can take up to 30 seconds.';
+    var url = FORMSUBMIT_ENDPOINT;
+    if (WEB3FORMS_KEY) {
+      url = 'https://api.web3forms.com/submit';
+      payload.access_key = WEB3FORMS_KEY;
+      payload.subject = payload._subject;
+      payload.from_name = 'French in Focus placement test';
+      delete payload._subject; delete payload._template; delete payload._captcha;
+    }
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, SEND_TIMEOUT_MS);
+    fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
     }).then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
       .then(function (r) {
+        clearTimeout(timer);
         if (r.ok && String(r.data.success) === 'true') {
           form.innerHTML = '';
           form.appendChild(el('div', { class: 'test-done' }, [
@@ -325,9 +360,10 @@
         }
       })
       .catch(function () {
+        clearTimeout(timer);
         submit.disabled = false;
-        status.className = 'test-status error';
-        status.textContent = 'Sorry, your answers could not be sent. Please try again in a minute, or email steph.grandvaux@gmail.com.';
+        submit.textContent = 'Try sending again';
+        showFallback(payload);
       });
   });
 })();
