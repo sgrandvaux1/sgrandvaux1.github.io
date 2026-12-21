@@ -350,3 +350,18 @@ a.card .text-link { display: inline-block; margin-top: 12px; }
 .page-hero figcaption { font-size: 0.75rem; margin-top: 8px; color: var(--slate); }
 .page-hero figcaption a { color: inherit; }
 @media (max-width: 860px) { .page-hero { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Skill pages */
+.skill-hero .hero-photo img { height: auto; aspect-ratio: 4 / 3; }
+.skill-hero { align-items: center; }
+.skill-hero .badge strong { font-size: 2.4rem; }
+.split-text { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+@media (max-width: 860px) { .split-text { grid-template-columns: 1fr; gap: 24px; } }
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist li { display: grid; grid-template-columns: 40px 1fr; gap: 18px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line); margin: 0; color: var(--navy); }
+.checklist li:first-child { padding-top: 0; }
+.checklist .tick { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--crimson); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.section-head .eyebrow { margin-bottom: 12px; }
+.cta-band .btn { margin-top: 20px; }
+main:has(> .cta-band:last-child) { padding-bottom: 0; }
