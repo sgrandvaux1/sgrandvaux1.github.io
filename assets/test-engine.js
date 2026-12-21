@@ -16,7 +16,7 @@
   'use strict';
 
   /* Where answers are sent. If WEB3FORMS_KEY is set, Web3Forms is used; otherwise FormSubmit. */
-  var WEB3FORMS_KEY = '';
+  var WEB3FORMS_KEY = '2e967f19-49d6-4214-bb07-b71bd79d3d8c';
   var FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/961e88ce00033c31f1317c2d0fa16cf3';
   var TUTOR_EMAIL = 'steph.grandvaux@gmail.com';
   var SEND_TIMEOUT_MS = 30000;

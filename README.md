@@ -33,7 +33,6 @@ Placeholders show on the site with a **yellow highlight**, so they are easy to s
 
 ## Placement tests
 
-- Answers are emailed to steph.grandvaux@gmail.com through FormSubmit (free, no account). **The very first submission sends an activation email: click "Activate Form" in it**, then submit the test again. After that, every test arrives as an email with the auto-marked score, a suggested tier and the answers to mark by hand.
-- FormSubmit's activation email also gives a random address string. To hide your email from the page source, replace the email in `FORM_ENDPOINT` at the top of `assets/test-engine.js` with that string.
+- Answers are emailed to steph.grandvaux@gmail.com through Web3Forms (free, access key set in `WEB3FORMS_KEY` at the top of `assets/test-engine.js`; manage it at web3forms.com). Each test arrives as an email with the auto-marked score, a suggested tier and the answers to mark by hand. If sending fails, pupils get a clear message and buttons to email or copy their answers.
 - To change a question, edit the matching file in `assets/tests/`. Each question has a type, the question text, the options and the correct answer.
 - Listening recordings go in `assets/audio/` with the file names in `placement-tests/recording-scripts.md`. Until a file is there, the test shows "Recording coming soon".
