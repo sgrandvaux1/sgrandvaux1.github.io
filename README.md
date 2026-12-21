@@ -1,4 +1,4 @@
-# GCSE French tutoring website
+# French in Focus: GCSE French tutoring website
 
 A free static website for GCSE French tutoring (AQA 8652 and Pearson Edexcel 1FR1), hosted on GitHub Pages at **https://sgrandvaux1.github.io**.
 
@@ -12,7 +12,7 @@ A free static website for GCSE French tutoring (AQA 8652 and Pearson Edexcel 1FR
 | `exam-boards.html` | AQA vs Edexcel differences and topic mapping |
 | `placement-test.html` | Placement tests (Google Forms embeds) |
 | `contact.html` | Contact and booking |
-| `assets/style.css`, `assets/nav.js` | Shared look and the mobile menu |
+| `assets/style.css`, `assets/nav.js`, `assets/*.jpg` | Shared look (navy and crimson, Playfair Display and Inter, based on the Lovable draft), mobile menu and photos |
 | `placement-tests/placement-test-questions.md` | Draft questions for the Google Forms and the speaking call |
 
 ## Going live (one-time)
