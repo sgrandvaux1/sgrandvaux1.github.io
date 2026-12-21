@@ -365,3 +365,6 @@ a.card .text-link { display: inline-block; margin-top: 12px; }
 .section-head .eyebrow { margin-bottom: 12px; }
 .cta-band .btn { margin-top: 20px; }
 main:has(> .cta-band:last-child) { padding-bottom: 0; }
+.skill-hero .badge { padding: 16px 20px; max-width: 170px; left: -18px; bottom: -18px; }
+.skill-hero .badge strong { font-size: 1.7rem; margin-bottom: 6px; }
+.skill-hero .badge span { font-size: 0.6rem; letter-spacing: 0.12em; }
