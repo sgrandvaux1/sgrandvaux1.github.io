@@ -10,10 +10,13 @@ A free static website for GCSE French tutoring (AQA 8652 and Pearson Edexcel 1FR
 | `about.html` | About me |
 | `listening.html`, `speaking.html`, `reading.html`, `writing.html` | One page per skill, each with an AQA vs Edexcel note |
 | `exam-boards.html` | AQA vs Edexcel differences and topic mapping |
-| `placement-test.html` | Placement tests (Google Forms embeds) |
+| `placement-test.html` | Placement test hub, with links to official AQA and Edexcel papers |
+| `listening-test.html`, `reading-test.html`, `writing-test.html` | The three online placement tests |
+| `assets/test-engine.js`, `assets/tests/*.js` | Draws, marks and emails the tests; one question file per test |
+| `assets/audio/` | Listening recordings (see `placement-tests/recording-scripts.md`) |
 | `contact.html` | Contact and booking |
 | `assets/style.css`, `assets/nav.js`, `assets/*.jpg` | Shared look (navy and crimson, Playfair Display and Inter, based on the Lovable draft), mobile menu and photos |
-| `placement-tests/placement-test-questions.md` | Draft questions for the Google Forms and the speaking call |
+| `placement-tests/recording-scripts.md` | Scripts and file names for the listening recordings |
 
 ## Going live (one-time)
 
@@ -28,16 +31,9 @@ Placeholders show on the site with a **yellow highlight**, so they are easy to s
 - Text placeholders look like `<span class="todo">[£XX per lesson]</span>`. Replace the whole thing with your text, for example `£35 per lesson`.
 - Yellow boxes look like `<div class="todo-block"> ... </div>`. Replace the whole box.
 
-Still to fill in:
+## Placement tests
 
-- `index.html`: lesson format, length and price ("At a glance" table)
-- `about.html`: your bio, and optional testimonials
-- `contact.html`: email, phone, lesson format, availability, price; optional enquiry form
-- `placement-test.html`: the three Google Forms embeds
-
-## Embedding a Google Form
-
-1. In the form, click **Send**, then the **<>** tab, and copy the address inside `src="..."`.
-2. In `placement-test.html`, find the line starting `<!-- <div class="embed">` for that test.
-3. Replace `PASTE_..._FORM_URL_HERE` with the copied address, and remove the `<!--` at the start and `-->` at the end of that line.
-4. Delete the yellow `todo-block` box just above it.
+- Answers are emailed to steph.grandvaux@gmail.com through FormSubmit (free, no account). **The very first submission sends an activation email: click "Activate Form" in it**, then submit the test again. After that, every test arrives as an email with the auto-marked score, a suggested tier and the answers to mark by hand.
+- FormSubmit's activation email also gives a random address string. To hide your email from the page source, replace the email in `FORM_ENDPOINT` at the top of `assets/test-engine.js` with that string.
+- To change a question, edit the matching file in `assets/tests/`. Each question has a type, the question text, the options and the correct answer.
+- Listening recordings go in `assets/audio/` with the file names in `placement-tests/recording-scripts.md`. Until a file is there, the test shows "Recording coming soon".
