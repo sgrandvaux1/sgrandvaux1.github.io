@@ -142,7 +142,7 @@ h3 { font-size: 1.25rem; margin: 28px 0 8px; }
 @media (max-width: 760px) { .section-head p { text-align: left; } }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 72px 0; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; padding: 48px 0 72px; }
 .hero .intro { font-size: 0.95rem; margin-top: 8px; }
 .hero-photo { position: relative; }
 .hero-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 30px 60px rgba(27, 42, 74, 0.18); }
