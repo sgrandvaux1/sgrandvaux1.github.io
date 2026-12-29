@@ -299,6 +299,8 @@
 
     var fAuto = 0, fMax = 0, hAuto = 0, hMax = 0, manualMax = 0;
     var lines = {};
+    var report = [];
+    var lastSection = null;
     test.sections.forEach(function (sec) {
       sec.questions.forEach(function (q) {
         var r = markQuestion(q);
@@ -316,6 +318,13 @@
           val += '\n→ ' + r.auto + '/' + q.marks + (r.provisional ? ' (auto, please check)' : '') + (r.auto < q.marks && r.correct ? '. Correct: ' + r.correct : '');
         }
         lines[key] = val;
+        if (lastSection !== sec.title) { report.push('', '== ' + sec.title + ' =='); lastSection = sec.title; }
+        report.push('Q' + q.num + ' [' + (q.tier === 'H' ? 'Higher' : 'Foundation') + '] ' + stripTags(q.q).trim());
+        report.push('  Answer: ' + r.answer.replace(/\n/g, '\n          '));
+        if (r.correct) report.push('  ' + (q.type === 'text' ? 'Model / guidance: ' : 'Correct: ') + r.correct);
+        if (q.type === 'text') report.push('  Mark: to mark by hand' + (q.marks ? ' (/' + q.marks + ')' : ' (optional, not scored)') + (r.words !== undefined ? ', ' + r.words + ' words' : ''));
+        else if (q.type === 'dict' && r.manual) report.push('  Mark: CHECK by hand (/' + q.marks + ')');
+        else if (q.marks) report.push('  Mark: ' + r.auto + '/' + q.marks + (r.provisional ? ' (auto, please check)' : ''));
       });
     });
 
@@ -334,7 +343,15 @@
       'Still to mark by hand': manualMax ? manualMax + ' marks (see below)' : 'Only dictation items marked CHECK, if any',
       'Suggested tier (from auto-marked part)': tierSuggestion(fAuto, fMax, hAuto, hMax)
     };
-    Object.keys(lines).forEach(function (k) { payload[k] = lines[k]; });
+    var header = [
+      'FRENCH IN FOCUS – ' + test.title.toUpperCase() + ' PLACEMENT TEST',
+      'Pupil: ' + pupil + ' | Year group: ' + year + ' | Exam board: ' + form.elements.board.value + ' | Tier (parent says): ' + form.elements.tier.value,
+      'Date: ' + new Date().toLocaleString('en-GB'),
+      'Foundation questions (auto-marked): ' + fAuto + ' / ' + fMax,
+      'Higher questions (auto-marked): ' + hAuto + ' / ' + hMax,
+      'Suggested tier (from auto-marked part): ' + tierSuggestion(fAuto, fMax, hAuto, hMax)
+    ];
+    payload['Full report (copy all of this to paste into Claude)'] = header.concat(report).join('\n');
 
     submit.disabled = true;
     status.className = 'test-status';
