@@ -7,6 +7,11 @@
   if (!form) return;
   var button = form.querySelector('button[type=submit]');
 
+  /* Enter must not send the form: only the Send button does */
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON') e.preventDefault();
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements;

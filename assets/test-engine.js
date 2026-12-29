@@ -33,6 +33,7 @@
     var node = document.createElement(tag);
     if (attrs) {
       Object.keys(attrs).forEach(function (k) {
+        if (attrs[k] === undefined) return;
         if (k === 'text') node.textContent = attrs[k];
         else if (k === 'html') node.innerHTML = attrs[k];
         else node.setAttribute(k, attrs[k]);
@@ -130,7 +131,7 @@
       box.appendChild(el('input', { type: 'text', name: name, class: 'answer', autocomplete: 'off' }));
     } else if (q.type === 'dict' || q.type === 'text') {
       var area = el(q.type === 'dict' ? 'input' : 'textarea', {
-        name: name, class: 'answer' + (q.type === 'text' ? ' long' : ''), autocomplete: 'off', spellcheck: 'false',
+        type: q.type === 'dict' ? 'text' : undefined, name: name, class: 'answer' + (q.type === 'text' ? ' long' : ''), autocomplete: 'off', spellcheck: 'false',
         lang: q.lang || (q.type === 'dict' ? 'fr' : 'en')
       });
       if (q.type === 'text') area.rows = q.rows || 3;
@@ -179,8 +180,17 @@
   });
 
   /* Accent keyboard: inserts into the last French or English text box used */
+  /* Remember the text box the pupil is typing in, so accent buttons go there */
+  function isTextBox(t) {
+    return t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && /^(text|search|)$/i.test(t.getAttribute('type') || '')));
+  }
   form.addEventListener('focusin', function (e) {
-    if (e.target.matches('input[type=text], textarea')) lastField = e.target;
+    if (isTextBox(e.target)) lastField = e.target;
+  });
+
+  /* Enter must not send the test: only the Send button does */
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON') e.preventDefault();
   });
   var bar = el('div', { class: 'accent-bar', 'aria-label': 'Accents' });
   bar.appendChild(el('span', { text: 'Accents:' }));
